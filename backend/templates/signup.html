@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a5acd, #ff6a88);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+        }
+        
+        .form-card {
+            width: 350px;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background: #6a5acd;
+            color: white;
+            cursor: pointer;
+        }
+        
+        a {
+            color: #ddd;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-card">
+
+        <h2>Create Account ✨</h2>
+
+        <form action="/signup" method="POST">
+
+            <input name="username" placeholder="Choose username" required>
+
+            <input type="password" name="password" placeholder="Choose password" required>
+
+            <button type="submit">Signup</button>
+
+        </form>
+
+        <a href="/">Already have an account? Login</a>
+
+    </div>
+
+</body>
+
+</html>

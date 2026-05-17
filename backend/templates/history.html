@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a5acd, #ff6a88);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+        }
+        
+        .box {
+            width: 90%;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        th {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: white;
+            color: #6a5acd;
+            cursor: pointer;
+        }
+        
+        .high {
+            background: #ff4d4d;
+        }
+        
+        .medium {
+            background: #ffa500;
+        }
+        
+        .low {
+            background: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="btn" onclick="window.location.href='/dashboard'">⬅ Back</button>
+
+    <h2>📊 Your Health History</h2>
+
+    <div class="box">
+
+        <table>
+
+            <tr>
+                <th>Date</th>
+                <th>Lump</th>
+                <th>Shape</th>
+                <th>Skin</th>
+                <th>Pain</th>
+                <th>Result</th>
+            </tr>
+
+            {% if data %} {% for row in data %}
+            <tr>
+                <td>{{ row[12] }}</td>
+
+                <td>{{ "Yes" if row[1] == 1 else "No" }}</td>
+                <td>{{ "Yes" if row[2] == 1 else "No" }}</td>
+                <td>{{ "Yes" if row[3] == 1 else "No" }}</td>
+                <td>{{ "Yes" if row[5] == 1 else "No" }}</td>
+
+                <td class="
+            {% if 'HIGH' in row[11] %}high
+            {% elif 'MEDIUM' in row[11] %}medium
+            {% else %}low
+            {% endif %}
+        ">
+                    {{ row[11] }}
+                </td>
+            </tr>
+            {% endfor %} {% else %}
+            <tr>
+                <td colspan="6">No history available yet</td>
+            </tr>
+            {% endif %}
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

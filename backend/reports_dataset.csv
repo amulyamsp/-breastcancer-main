@@ -1,0 +1,18 @@
+report,label
+"invasive malignant tumor cells carcinoma",0
+"cancerous growth abnormal cells",0
+"malignant neoplasm detected",0
+"tumor showing aggressive cancer",0
+"high mitotic activity malignant",0
+"metastatic carcinoma present",0
+"abnormal cell proliferation cancer",0
+"malignant biopsy positive",0
+
+"no malignancy normal tissue",1
+"benign tumor fibroadenoma",1
+"no cancer detected healthy tissue",1
+"normal cells no abnormality",1
+"biopsy negative for malignancy",1
+"non cancerous growth benign",1
+"healthy tissue no tumor",1
+"no evidence of cancer",1

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptoms Check</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #3b2f63, #5b3f8c, #7c5295, #a06aa8);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .page-wrapper {
+            max-width: 1250px;
+            margin: auto;
+            padding: 30px;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 35px 20px;
+            margin-bottom: 30px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            animation: fadeUp 1s ease;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        
+        .hero-text {
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.8;
+            opacity: 0.92;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 28px;
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            transition: 0.4s ease;
+            animation: fadeUp 1s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+        
+        .btn {
+            padding: 13px 22px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #ffffff, #dbeafe);
+            color: #1e293b;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .top-btn {
+            margin-bottom: 20px;
+        }
+        
+        .image-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .image-box {
+            text-align: center;
+        }
+        
+        .image-box img {
+            width: 260px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: 0.4s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+        
+        .image-box img:hover {
+            transform: scale(1.06) rotate(1deg);
+        }
+        
+        .image-box p {
+            margin-top: 12px;
+            font-weight: 500;
+        }
+        
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+        
+        .symptom-card {
+            background: rgba(255, 255, 255, 0.09);
+            padding: 20px;
+            border-radius: 18px;
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .symptom-card::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+        
+        .symptom-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            background: rgba(255, 255, 255, 0.13);
+        }
+        
+        .symptom-card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .symptom-card p {
+            line-height: 1.7;
+            font-size: 14px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+        
+        .input-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 18px;
+            border-radius: 16px;
+            transition: 0.3s ease;
+        }
+        
+        .input-box:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-3px);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .toggle-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .toggle-option {
+            flex: 1;
+            cursor: pointer;
+        }
+        
+        .toggle-option input {
+            display: none;
+        }
+        
+        .toggle-option span {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            transition: 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .toggle-option input:checked+span {
+            background: linear-gradient(135deg, #c084fc, #f0abfc);
+            color: #1e1b4b;
+            transform: scale(1.03);
+        }
+        
+        .toggle-option span:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+        
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .popup img {
+            max-width: 82%;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        
+        @media(max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            .image-box img {
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- HERO -->
+        <div class="hero-section">
+
+            <button onclick="window.location.href='/dashboard'" class="btn top-btn">
+                ⬅ Back to Dashboard
+            </button>
+
+            <h1>🩺 Breast Symptoms Self-Check</h1>
+
+            <p class="hero-text">
+                This symptom guide helps users understand common breast cancer warning signs and encourages timely medical consultation. Regular awareness and early evaluation can support better outcomes.
+            </p>
+
+        </div>
+
+        <!-- IMAGES -->
+        <div class="glass-card">
+
+            <h2>Common Symptom Images</h2>
+
+            <div class="image-container">
+
+                <div class="image-box">
+                    <img src="{{ url_for('static', filename='images/lump.png') }}" onclick="openImage(this.src)">
+                    <p>Lump in Breast</p>
+                </div>
+
+                <div class="image-box">
+                    <img src="{{ url_for('static', filename='images/symptoms.png') }}" onclick="openImage(this.src)">
+                    <p>Common Symptoms</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GUIDE -->
+        <div class="glass-card">
+
+            <h2>🔍 Symptom Guide</h2>
+
+            <div class="symptom-grid">
+
+                <div class="symptom-card">
+                    <h3> Lump</h3>
+                    <p>Feel for unusual thickened areas or hard lumps.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Pain</h3>
+                    <p>Persistent breast pain or tenderness.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Skin Changes</h3>
+                    <p>Dimpling, redness or irritation on skin.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Discharge</h3>
+                    <p>Unexpected nipple discharge.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Swelling</h3>
+                    <p>Breast swelling or unusual enlargement.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Redness</h3>
+                    <p>Visible redness or inflammation.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Nipple Inversion</h3>
+                    <p>Sudden inward nipple turning.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Itching</h3>
+                    <p>Persistent itching around breast area.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Underarm Lump</h3>
+                    <p>Swollen lymph nodes or underarm lumps.</p>
+                </div>
+
+                <div class="symptom-card">
+                    <h3> Size Change</h3>
+                    <p>Sudden breast size or contour changes.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="glass-card">
+
+            <h2> Symptom Risk Analysis</h2>
+
+            <form action="/symptom_check" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="input-box">
+                        <label>Lump Present</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="lump" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="lump" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Breast Pain</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="pain" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="pain" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Skin Changes</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="skin_change" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="skin_change" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Nipple Discharge</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="discharge" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="discharge" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Swelling</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="swelling" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="swelling" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Redness</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="redness" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="redness" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Nipple Inversion</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="nipple_inversion" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="nipple_inversion" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Itching</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="itching" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="itching" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Underarm Lump</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="underarm_lump" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="underarm_lump" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Breast Size Change</label>
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="breast_size_change" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="breast_size_change" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="submit-container">
+
+                    <button type="submit" class="btn">
+                        Analyze Symptoms
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="footer-note">
+                ⚠ This is only a guidance tool. Consult a healthcare professional for proper medical diagnosis.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- POPUP -->
+    <div id="popup" class="popup" onclick="closeImage()">
+        <img id="popup-img">
+    </div>
+
+    <script>
+        function openImage(src) {
+            document.getElementById("popup").style.display = "flex";
+            document.getElementById("popup-img").src = src;
+        }
+
+        function closeImage() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>
